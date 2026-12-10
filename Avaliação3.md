@@ -305,7 +305,7 @@ Além do código-fonte, desenvolvemos uma apresentação interativa em HTML para
 
 A apresentação está organizada por etapas, mostrando a proposta do projeto, as operações CRUD, a explicação de cada funcionalidade e o código utilizado.
 
-**Acesse nossa apresentação:** [BATCOMPUTADOR: GIBIS — Apresentação](./apresentacao.html)
+**Acesse nossa apresentação:** [[BATCOMPUTADOR: GIBIS — Apresentação](./apresentacao.html](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/4f0fe4c836796c4cd2bc501392424e6b2557d95d/BATCOMPUTADOR_%20GIBIS%20%E2%80%94%20Roteiro%20de%20apresenta%C3%A7%C3%A3o.html))]
 
 ---
 
