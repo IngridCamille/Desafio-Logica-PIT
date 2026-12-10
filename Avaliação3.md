@@ -238,7 +238,12 @@ Durante o desenvolvimento do projeto, encontramos algumas dificuldades, principa
 
 ## 6. Utilização da Inteligência Artificial
 
-Durante o desenvolvimento, utilizamos o ChatGPT como ferramenta de apoio ao aprendizado e à programação. Ele nos auxiliou na compreensão de conceitos de Python, na explicação de trechos do código, na organização das funções e na identificação de possíveis erros. A inteligência artificial foi utilizada como suporte, enquanto estudávamos e compreendíamos as estruturas implementadas para conseguir explicar o funcionamento do sistema.
+Durante o desenvolvimento do projeto, utilizamos ferramentas de inteligência artificial como apoio em algumas etapas:
+
+* Claude: utilizado como auxílio na produção e estruturação do HTML do projeto.
+* ChatGPT: utilizado como apoio na análise, revisão e melhoria de alguns pontos do código Python, incluindo correções e ajustes na lógica e no armazenamento dos dados.
+
+As ferramentas foram utilizadas como suporte ao desenvolvimento, enquanto a equipe participou da construção, análise e compreensão do projeto.
 
 ## 7. Melhorias futuras
 
