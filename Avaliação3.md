@@ -18,10 +18,10 @@ O objetivo é permitir que o usuário cadastre, consulte, atualize e remova gibi
 ## 3. O sistema utiliza as quatro operações do CRUD:
 
 Operação	Função	Descrição
-Create	adicionar_gibi()	Cadastra novos gibis no catálogo.
-Read	listar_gibis()	Exibe os gibis cadastrados.
-Update	atualizar_gibi()	Permite atualizar informações dos gibis.
-Delete	remover_gibi()	Remove gibis do catálogo.
+- Create	adicionar_gibi() Cadastra novos gibis no catálogo.
+- Read	listar_gibis() Exibe os gibis cadastrados.
+- Update	atualizar_gibi() Permite atualizar informações dos gibis.
+- Delete	remover_gibi() Remove gibis do catálogo.
 
 ## 4. Armazenamento de dados
 
@@ -45,7 +45,7 @@ Também corrigimos a geração dos IDs para evitar repetições entre os gibis q
 * HTML: utilizado na produção da interface do projeto.
 * Visual Studio Code: ambiente utilizado para escrever e executar o código.
 * GitHub: plataforma utilizada para armazenar e compartilhar o projeto.
-* 
+  
 
 ## 6 Projeto completo abaixo:
 
@@ -260,26 +260,25 @@ Durante o desenvolvimento do projeto, utilizamos ferramentas de inteligência ar
 
 As ferramentas foram utilizadas como suporte ao desenvolvimento, enquanto a equipe participou da construção, análise e compreensão do projeto.
 
-## 9. Integrantes e divisão das atividades
-
-O desenvolvimento foi dividido entre os integrantes, de acordo com as operações do CRUD:
-
-Integrante	Responsabilidade
-Ingrid	Create – Cadastro de gibis
-Marina	Read – Consulta e listagem dos gibis
-Kaillany	Update – Atualização dos dados
-Alessandra	Delete – Remoção de gibis
-
-Também corrigimos a geração dos IDs para evitar repetições entre os gibis que estão cadastrados.
-
-## 10 Tecnologias utilizadas
+## 9 Tecnologias utilizadas
 
 * Python: linguagem utilizada no desenvolvimento da lógica e das funcionalidades do sistema.
 * JSON: formato utilizado para armazenar os dados externamente.
 * HTML: utilizado na produção da interface do projeto.
 * Visual Studio Code: ambiente utilizado para escrever e executar o código.
 * GitHub: plataforma utilizada para armazenar e compartilhar o projeto.
-* 
+
+## 9. Integrantes e divisão das atividades
+
+O desenvolvimento foi dividido entre os integrantes, de acordo com as operações do CRUD:
+
+- Integrante	Responsabilidade
+- Ingrid	Create – Cadastro de gibis
+- Marina	Read – Consulta e listagem dos gibis
+- Kaillany	Update – Atualização dos dados
+- Alessandra	Delete – Remoção de gibis
+
+Também corrigimos a geração dos IDs para evitar repetições entre os gibis que estão cadastrados.
 
 ## 11. Apresentação do projeto
 
