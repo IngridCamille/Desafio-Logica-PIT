@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>BATCOMPUTADOR: GIBIS — Roteiro de apresentação</title>
+<meta name="claude:search" content="Roteiro de apresentação em tema escuro inspirado no Batman, com efeito de vidro e detalhes amarelos. Organizado por etapas do CRUD (adicionar, listar, atualizar e remover gibis em Python), com orientações do que explicar e qual função abrir no código. Parecido com um guia de apoio para seminário de programação.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+<style>
+:root{--bg:#07070a;--y:#f5c518;--t:#ecebe6;--m:#9a9aa6;--line:rgba(245,197,24,.22);--glass:rgba(255,255,255,.05);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--t);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(245,197,24,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 90% 100%,rgba(245,197,24,.07),transparent 70%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:0 0,0 0,22px 22px,22px 22px}}
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:rgba(255,255,255,.06);z-index:20}
+.bar i{display:block;height:100%;width:0;background:var(--y);box-shadow:0 0 12px var(--y);transition:width .5s}
+.slide{position:absolute;inset:0 0 76px 0;padding:26px 18px 8px;overflow-y:auto;display:flex;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .5s,visibility .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.in{width:100%;max-width:1120px;margin:auto}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--y);text-transform:uppercase;margin-bottom:8px}
+h1,h2,h3{margin:0}
+h2{font-size:clamp(22px,4.6vw,36px);margin-bottom:18px;letter-spacing:.02em;line-height:1.15}
+.y{color:var(--y)}
+.sub{color:var(--m);margin:0 0 22px;font-size:clamp(14px,2.4vw,17px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:14px}
+.btn{font:inherit;cursor:pointer;color:#111;background:var(--y);border:0;border-radius:999px;padding:13px 28px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;box-shadow:0 0 24px rgba(245,197,24,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(245,197,24,.55)}
+.cover,.end{text-align:center}
+.logo{width:120px;height:68px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.9),rgba(245,197,24,.55));color:#0a0a0a;box-shadow:0 0 60px rgba(245,197,24,.4);animation:pulse 3.5s ease-in-out infinite}
+.logo svg{width:70px;height:36px}
+@keyframes pulse{50%{box-shadow:0 0 90px rgba(245,197,24,.6)}}
+.cover h1{font-size:clamp(34px,9vw,76px);line-height:1.03;letter-spacing:.04em;font-weight:800}
+.cover h1 span{color:var(--y);display:block;text-shadow:0 0 30px rgba(245,197,24,.45)}
+.cover .sub{max-width:620px;margin:16px auto 26px;color:var(--t)}
+.lead{padding:18px 22px;margin-bottom:16px;border-left:3px solid var(--y)}
+.crud{padding:22px;cursor:pointer;transition:transform .3s,border-color .3s}
+.crud:hover{transform:translateY(-4px);border-color:var(--y)}
+.crud b{display:block;color:var(--y);font-size:22px;letter-spacing:.1em;margin-bottom:6px}
+.crud p{margin:0;color:var(--m)}
+.crud .n{float:right;font-size:36px;color:rgba(245,197,24,.18);font-weight:800;line-height:1}
+.card{padding:18px 20px}
+.card h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.card p{margin:0;color:var(--t);font-size:15px;line-height:1.5}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.card li{counter-increment:s;display:flex;gap:10px;margin-bottom:8px;font-size:14.5px;line-height:1.4}
+.card li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(245,197,24,.14);color:var(--y);font-size:12px;font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--y);font-size:.92em}
+.fn{display:block;margin-bottom:10px;font-size:14px}
+.demo{padding:18px 22px;margin-bottom:18px;border-color:var(--y);background:rgba(245,197,24,.08);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 30px rgba(245,197,24,.25),inset 0 1px 0 rgba(255,255,255,.07)}}
+.demo b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-bottom:6px}
+.demo p{margin:0;font-size:clamp(15px,2.6vw,18px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.3);font-size:13px}
+.end h2{font-size:clamp(24px,5.4vw,44px)}
+.end .q{max-width:620px;margin:6px auto 0;padding:22px 26px;font-size:clamp(15px,2.5vw,18px);line-height:1.55}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(7,7,10,.85) 40%)}
+.nav button.a{font:inherit;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--y);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:18px;transition:.2s}
+.nav button.a:hover:not(:disabled){background:var(--y);color:#111}
+.nav button.a:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;transition:.3s}
+.dots button.on{background:var(--y);width:26px;border-radius:6px;box-shadow:0 0 10px var(--y)}
+.cnt{font-size:12px;color:var(--m);min-width:34px;text-align:center}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+.modal.on{opacity:1;visibility:visible}
+.modal .box{max-width:420px;width:100%;padding:30px 26px;text-align:center;transform:scale(.94);transition:.3s}
+.modal.on .box{transform:none}
+.modal h3{color:var(--y);letter-spacing:.2em;font-size:18px;margin-bottom:12px}
+.modal p{margin:0 0 22px}
+@media(max-width:560px){.slide{padding:22px 14px 8px}.dots button{width:8px;height:8px}.dots button.on{width:20px}.dots{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== toque de gibi (mantém o clima sombrio) ===== */
+:root{--hd:Bangers,Impact,"Arial Narrow Bold",sans-serif}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(rgba(245,197,24,.22) 1.2px,transparent 1.7px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(ellipse 55% 55% at 0 0,#000,transparent),radial-gradient(ellipse 55% 55% at 100% 100%,#000,transparent);mask-image:radial-gradient(ellipse 55% 55% at 0 0,#000,transparent),radial-gradient(ellipse 55% 55% at 100% 100%,#000,transparent);opacity:.55}
+h1,h2,.crud b,.card h3,.demo b,.modal h3,.btn,.tag,.crud .n{font-family:var(--hd);font-weight:400}
+h2{font-size:clamp(28px,6vw,52px);letter-spacing:.04em;line-height:1.05;transform:skewX(-4deg);text-shadow:3px 3px 0 rgba(0,0,0,.9)}
+.tag{background:var(--y);color:#0b0b0b;padding:4px 12px;font-size:15px;letter-spacing:.12em;transform:skewX(-8deg);box-shadow:3px 3px 0 rgba(0,0,0,.9),0 0 0 1px #000;margin-bottom:14px}
+.cover,.end{position:relative}
+.cover h1{font-size:clamp(44px,12vw,104px);letter-spacing:.05em;line-height:.95;transform:skewX(-5deg);text-shadow:4px 4px 0 #8a6a00,8px 8px 0 #000}
+.cover h1 span{text-shadow:4px 4px 0 #8a6a00,8px 8px 0 #000,0 0 40px rgba(245,197,24,.5)}
+.cap{display:inline-block;margin-bottom:18px;background:var(--y);color:#0b0b0b;font-family:var(--hd);letter-spacing:.14em;font-size:14px;padding:4px 12px;transform:skewX(-8deg);box-shadow:3px 3px 0 #000}
+.fx{position:absolute;display:grid;place-items:center;width:104px;height:104px;background:var(--y);color:#0b0b0b;font-family:var(--hd);font-size:26px;letter-spacing:.04em;clip-path:polygon(50% 0,61% 18%,80% 8%,78% 30%,100% 33%,86% 50%,100% 68%,78% 70%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,22% 70%,0 68%,14% 50%,0 33%,22% 30%,20% 8%,39% 18%);animation:pop 3s ease-in-out infinite;pointer-events:none}
+.f1{top:-6px;right:2%;transform:rotate(14deg)}
+.f2{bottom:60px;left:0;transform:rotate(-12deg);width:84px;height:84px;font-size:21px;animation-delay:1.2s}
+.f3{top:-10px;right:4%;transform:rotate(10deg);width:84px;height:84px;font-size:21px}
+@keyframes pop{50%{scale:1.1}}
+.glass{border-width:2px;border-radius:8px;border-color:rgba(245,197,24,.5);box-shadow:6px 6px 0 rgba(245,197,24,.16),0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.grid3 .card,.grid .crud{transition:transform .3s,border-color .3s}
+.grid3 .card:nth-child(1){transform:rotate(-.7deg)}
+.grid3 .card:nth-child(2){transform:rotate(.5deg)}
+.grid3 .card:nth-child(3){transform:rotate(-.3deg)}
+.grid3 .card:hover{transform:rotate(0) translateY(-3px);border-color:var(--y)}
+.card h3{font-size:17px;letter-spacing:.12em}
+.crud b{font-size:30px;letter-spacing:.08em}
+.crud .n{font-size:54px;color:rgba(245,197,24,.2)}
+.lead{position:relative;border-left-width:2px;border-radius:22px;margin-bottom:28px}
+.lead::after{content:"";position:absolute;left:38px;bottom:-12px;width:20px;height:20px;background:#15130b;border-right:2px solid rgba(245,197,24,.5);border-bottom:2px solid rgba(245,197,24,.5);transform:rotate(45deg)}
+.demo{background:var(--y);color:#0b0b0b;border:2px solid #000;border-radius:4px;box-shadow:6px 6px 0 rgba(245,197,24,.28);transform:rotate(-.4deg)}
+.demo b{color:#0b0b0b;font-size:16px;letter-spacing:.14em}
+.demo p{font-weight:600}
+.demo code{color:#0b0b0b;background:rgba(0,0,0,.14);padding:1px 6px;border-radius:3px;font-weight:700}
+@keyframes glow{50%{box-shadow:6px 6px 0 rgba(245,197,24,.28),0 0 34px rgba(245,197,24,.35)}}
+.btn{font-size:17px;letter-spacing:.12em;border:2px solid #000;border-radius:4px;transform:skewX(-6deg);box-shadow:4px 4px 0 rgba(0,0,0,.9),0 0 24px rgba(245,197,24,.3)}
+.btn:hover{transform:skewX(-6deg) translateY(-2px);box-shadow:6px 6px 0 rgba(0,0,0,.9),0 0 34px rgba(245,197,24,.55)}
+.end .q{font-style:italic}
+.modal .box{border-radius:6px;border-color:var(--y);box-shadow:8px 8px 0 rgba(245,197,24,.25),0 20px 60px rgba(0,0,0,.6)}
+.modal h3{font-size:26px;letter-spacing:.14em}
+@media(max-width:560px){.f1{width:70px;height:70px;font-size:17px;top:-14px;right:-2px}.f2{display:none}.f3{width:64px;height:64px;font-size:16px;top:-18px;right:0}.grid3 .card{transform:none!important}}
+.snip{padding:0;margin-bottom:18px;overflow:hidden}
+.snip .hd{padding:8px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.3);font-family:var(--hd);letter-spacing:.14em;color:var(--y);font-size:16px}
+.snip pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:clamp(11.5px,2.6vw,13.5px);line-height:1.5;color:#e8e4c8}
+.modal .box.code{max-width:900px;height:min(82vh,760px);padding:0;display:flex;flex-direction:column;text-align:left}
+.mh{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.35)}
+.mh h3{margin:0;font-size:26px}
+.mh span{flex:1;color:var(--m);font-size:13px}
+.mh .btn{padding:8px 18px;font-size:14px}
+.src{flex:1;overflow:auto;position:relative;padding:10px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55;background:rgba(0,0,0,.35)}
+.ln{display:flex;gap:14px;padding:0 16px;white-space:pre;color:#e8e4c8;border-left:3px solid transparent;width:max-content;min-width:100%}
+.ln i{flex:none;width:28px;text-align:right;color:#5b5b66;font-style:normal;user-select:none}
+.ln.cm span{color:#7d7d88}
+.ln.df span{color:var(--y);font-weight:700}
+.ln.hl{background:rgba(245,197,24,.1);border-left-color:var(--y)}
+@media(max-width:560px){.mh span{display:none}.mh h3{flex:1}}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;margin-bottom:18px}
+.cols .grid3{grid-template-columns:1fr;margin:0}
+.cols .snip{margin:0}
+.snip pre{font-size:clamp(11px,2.5vw,12.5px)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.cv-frame{position:relative;overflow:hidden;max-width:780px;margin:0 auto;border:3px solid var(--y);outline:1px solid rgba(245,197,24,.35);outline-offset:5px;border-radius:4px;padding:18px 20px 104px;background:linear-gradient(180deg,rgba(245,197,24,.12),rgba(255,255,255,.03) 45%,rgba(0,0,0,.4));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:8px 8px 0 rgba(245,197,24,.16),0 20px 60px rgba(0,0,0,.6)}
+.cv-top{display:flex;justify-content:space-between;gap:10px;margin:-18px -20px 24px;padding:6px 20px;background:var(--y);color:#0b0b0b;font-family:var(--hd);letter-spacing:.16em;font-size:14px}
+.cv-frame .sub{margin-bottom:22px}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(46px,10vw,78px)}
+.sky .w{animation:wk 5s ease-in-out infinite}
+@keyframes wk{50%{opacity:.2}}
+.cv-box{position:absolute;right:12px;bottom:10px;z-index:2;display:flex;align-items:baseline;gap:4px;padding:2px 10px;background:#000;border:2px solid var(--y);font-family:var(--hd);color:var(--y);letter-spacing:.1em;font-size:13px}
+.cv-box b{font-weight:400;font-size:20px}
+.snip .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cp{font-family:var(--hd);letter-spacing:.12em;font-size:15px;cursor:pointer;background:var(--y);color:#0b0b0b;border:2px solid #000;border-radius:4px;padding:3px 14px;transform:skewX(-6deg);box-shadow:3px 3px 0 rgba(0,0,0,.9);transition:.2s}
+.cp:hover{transform:skewX(-6deg) translateY(-1px);box-shadow:4px 4px 0 rgba(0,0,0,.9)}
+.cp.ok{background:#e8e4c8}
+.snip pre{max-height:min(54vh,480px);overflow:auto;user-select:text}
+.snip .ft{padding:7px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--m)}
+</style>
+</head>
+<body>
+<div class="bar"><i id="pb"></i></div>
+
+<section class="slide on" data-t="Capa"><div class="in cover">
+  <div class="cv-frame">
+    <div class="cv-top"><span>EDIÇÃO Nº 01</span><span>COLEÇÃO ESPECIAL</span></div>
+    <div class="logo"><svg viewBox="0 0 100 50" fill="currentColor"><path d="M50 8L44 14 38 12Q30 4 12 6Q22 12 24 22Q16 20 4 26Q18 28 26 36Q34 30 40 36L44 30 47 42 50 36 53 42 56 30 60 36Q66 30 74 36Q82 28 96 26Q84 20 76 22Q78 12 88 6Q70 4 62 12L56 14Z"/></svg></div>
+    <h1>BATCOMPUTADOR:<span>GIBIS</span></h1>
+    <p class="sub">Sistema de gerenciamento de uma coleção de gibis utilizando Python.</p>
+    <button class="btn" onclick="go(1)">Iniciar</button>
+    <svg class="sky" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 0,38 14,38 14,24 26,24 26,34 40,34 40,16 46,10 52,16 52,30 70,30 70,42 88,42 88,20 100,20 100,32 118,32 118,12 124,6 130,12 130,36 150,36 150,26 168,26 168,40 190,40 190,18 202,18 202,30 220,30 220,8 226,2 232,8 232,34 252,34 252,24 270,24 270,38 292,38 292,14 304,14 304,28 322,28 322,40 344,40 344,22 358,22 358,34 376,34 376,28 400,28 400,60" fill="#0a0a0e" stroke="rgba(245,197,24,.4)" stroke-width="1"/><g fill="#f5c518"><rect class="w" x="44" y="22" width="3" height="4"/><rect class="w" style="animation-delay:1s" x="92" y="28" width="3" height="4"/><rect class="w" style="animation-delay:2s" x="122" y="20" width="3" height="4"/><rect class="w" style="animation-delay:.5s" x="224" y="16" width="3" height="4"/><rect class="w" style="animation-delay:1.5s" x="296" y="22" width="3" height="4"/><rect class="w" style="animation-delay:2.5s" x="348" y="30" width="3" height="4"/></g></svg>
+    <div class="cv-box">Nº<b>01</b></div>
+  </div>
+</div></section>
+
+<section class="slide" data-t="Visão geral"><div class="in">
+  <span class="tag">Visão geral</span>
+  <h2>Gerenciar um catálogo de gibis com Python</h2>
+  <div class="glass lead">Quatro operações formam a base do sistema.</div>
+  <div class="grid">
+    <div class="glass crud" onclick="go(2)"><span class="n">01</span><b>CREATE</b><p>Adicionar gibis.</p></div>
+    <div class="glass crud" onclick="go(3)"><span class="n">02</span><b>READ</b><p>Listar gibis.</p></div>
+    <div class="glass crud" onclick="go(4)"><span class="n">03</span><b>UPDATE</b><p>Atualizar gibis.</p></div>
+    <div class="glass crud" onclick="go(5)"><span class="n">04</span><b>DELETE</b><p>Remover gibis.</p></div>
+  </div>
+</div></section>
+
+
+
+<section class="slide" data-t="Encerramento"><div class="in end">
+  <span class="tag">Encerramento</span><span class="fx f3">FIM!</span>
+  <h2>BATCOMPUTADOR: <span class="y">GIBIS</span></h2>
+  <div class="glass q">“Cada operação do CRUD foi desenvolvida em Python para organizar uma coleção de gibis de forma simples e interativa.”</div>
+</div></section>
+
+<nav class="nav">
+  <button class="a" id="pv" aria-label="Anterior" onclick="go(i-1)">‹</button>
+  <div class="dots" id="dots"></div>
+  <span class="cnt" id="cnt"></span>
+  <button class="a" id="nx" aria-label="Próximo" onclick="go(i+1)">›</button>
+</nav>
+
+<div class="modal" id="m" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)closeM()">
+  <div class="glass box code">
+    <div class="mh"><h3 id="mt">main.py</h3><span>Código completo do projeto</span><button class="btn" id="mc" onclick="closeM()">Fechar</button></div>
+    <div class="src" id="cv"></div>
+  </div>
+</div>
+
+<script type="text/plain" id="c-create"># BATCOMPUTADOR: GIBIS - CREATE (Adicionar gibi)
+
+def adicionar_gibi(catalogo):
+    print("\n--- ADICIONAR NOVO GIBI ---")
+
+    titulo = input("Título do gibi: ").strip()
+    autor = input("Roteirista/Autor: ").strip()
+    ano = input("Ano de lançamento: ").strip()
+
+    novo_id = catalogo[-1]["id"] + 1 if catalogo else 1
+
+    novo_gibi = {
+        "id": novo_id,
+        "titulo": titulo,
+        "autor": autor,
+        "ano": ano
+    }
+
+    catalogo.append(novo_gibi)
+
+    print(f"\n'{titulo}' adicionado ao catálogo!")
+
+
+# Dados iniciais para teste
+catalogo = [
+    {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+    {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+    {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"}
+]
+
+# Chamada da função
+adicionar_gibi(catalogo)</script>
+<script type="text/plain" id="c-read"># BATCOMPUTADOR: GIBIS - READ (Listar gibis)
+
+def listar_gibis(catalogo):
+    print("\n--- CATÁLOGO DA BATCAVERNA ---")
+
+    if not catalogo:
+        print("Nenhum gibi cadastrado no momento.")
+        return
+
+    for gibi in catalogo:
+        print(f"ID: {gibi['id']}")
+        print(f"Título: {gibi['titulo']}")
+        print(f"Autor: {gibi['autor']}")
+        print(f"Ano: {gibi['ano']}")
+        print("-" * 30)
+
+
+# Dados iniciais para teste
+catalogo = [
+    {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+    {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+    {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"}
+]
+
+# Chamada da função
+listar_gibis(catalogo)</script>
+<script type="text/plain" id="c-update"># BATCOMPUTADOR: GIBIS - UPDATE (Atualizar gibi)
+
+def listar_gibis(catalogo):
+    print("\n--- CATÁLOGO DA BATCAVERNA ---")
+
+    if not catalogo:
+        print("Nenhum gibi cadastrado no momento.")
+        return
+
+    for gibi in catalogo:
+        print(f"ID: {gibi['id']}")
+        print(f"Título: {gibi['titulo']}")
+        print(f"Autor: {gibi['autor']}")
+        print(f"Ano: {gibi['ano']}")
+        print("-" * 30)
+
+
+def atualizar_gibi(catalogo):
+    listar_gibis(catalogo)
+
+    if not catalogo:
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi: "))
+    except ValueError:
+        print("ID inválido.")
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            print("Editando:", gibi["titulo"])
+
+            gibi["titulo"] = input("Novo título: ").strip() or gibi["titulo"]
+            gibi["autor"] = input("Novo autor: ").strip() or gibi["autor"]
+            gibi["ano"] = input("Novo ano: ").strip() or gibi["ano"]
+
+            print("Gibi atualizado com sucesso!")
+            return
+
+    print("Gibi não encontrado.")
+
+
+# Dados iniciais para teste
+catalogo = [
+    {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+    {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+    {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"}
+]
+
+# Chamada da função
+atualizar_gibi(catalogo)</script>
+<script type="text/plain" id="c-delete"># BATCOMPUTADOR: GIBIS - DELETE (Remover gibi)
+
+def listar_gibis(catalogo):
+    print("\n--- CATÁLOGO DA BATCAVERNA ---")
+
+    if not catalogo:
+        print("Nenhum gibi cadastrado no momento.")
+        return
+
+    for gibi in catalogo:
+        print(f"ID: {gibi['id']}")
+        print(f"Título: {gibi['titulo']}")
+        print(f"Autor: {gibi['autor']}")
+        print(f"Ano: {gibi['ano']}")
+        print("-" * 30)
+
+
+def remover_gibi(catalogo):
+    listar_gibis(catalogo)
+
+    if not catalogo:
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi que deseja remover: "))
+    except ValueError:
+        print("ID inválido.")
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            catalogo.remove(gibi)
+            print(f"'{gibi['titulo']}' removido do catálogo!")
+            return
+
+    print("Gibi não encontrado.")
+
+
+# Dados iniciais para teste
+catalogo = [
+    {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+    {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+    {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"}
+]
+
+# Chamada da função
+remover_gibi(catalogo)</script>
+<script type="text/plain" id="c-menu"># BATCOMPUTADOR: GIBIS - MENU (Conectando as operações)
+
+def adicionar_gibi(catalogo):
+    print("\n--- ADICIONAR NOVO GIBI ---")
+
+    titulo = input("Título do gibi: ").strip()
+    autor = input("Roteirista/Autor: ").strip()
+    ano = input("Ano de lançamento: ").strip()
+
+    novo_id = catalogo[-1]["id"] + 1 if catalogo else 1
+
+    novo_gibi = {
+        "id": novo_id,
+        "titulo": titulo,
+        "autor": autor,
+        "ano": ano
+    }
+
+    catalogo.append(novo_gibi)
+
+    print(f"\n'{titulo}' adicionado ao catálogo!")
+
+
+def listar_gibis(catalogo):
+    print("\n--- CATÁLOGO DA BATCAVERNA ---")
+
+    if not catalogo:
+        print("Nenhum gibi cadastrado no momento.")
+        return
+
+    for gibi in catalogo:
+        print(f"ID: {gibi['id']}")
+        print(f"Título: {gibi['titulo']}")
+        print(f"Autor: {gibi['autor']}")
+        print(f"Ano: {gibi['ano']}")
+        print("-" * 30)
+
+
+def atualizar_gibi(catalogo):
+    listar_gibis(catalogo)
+
+    if not catalogo:
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi: "))
+    except ValueError:
+        print("ID inválido.")
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            print("Editando:", gibi["titulo"])
+
+            gibi["titulo"] = input("Novo título: ").strip() or gibi["titulo"]
+            gibi["autor"] = input("Novo autor: ").strip() or gibi["autor"]
+            gibi["ano"] = input("Novo ano: ").strip() or gibi["ano"]
+
+            print("Gibi atualizado com sucesso!")
+            return
+
+    print("Gibi não encontrado.")
+
+
+def remover_gibi(catalogo):
+    listar_gibis(catalogo)
+
+    if not catalogo:
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi que deseja remover: "))
+    except ValueError:
+        print("ID inválido.")
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            catalogo.remove(gibi)
+            print(f"'{gibi['titulo']}' removido do catálogo!")
+            return
+
+    print("Gibi não encontrado.")
+
+
+def main():
+    catalogo = [
+        {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+        {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+        {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"}
+    ]
+
+    while True:
+        print("\n=== BATCOMPUTADOR: GIBIS ===")
+        print("[1] Cadastrar gibi")
+        print("[2] Listar gibis")
+        print("[3] Atualizar gibi")
+        print("[4] Remover gibi")
+        print("[0] Sair")
+
+        opcao = input("Escolha: ").strip()
+
+        if opcao == "1":
+            adicionar_gibi(catalogo)
+
+        elif opcao == "2":
+            listar_gibis(catalogo)
+
+        elif opcao == "3":
+            atualizar_gibi(catalogo)
+
+        elif opcao == "4":
+            remover_gibi(catalogo)
+
+        elif opcao == "0":
+            print("Encerrando o Batcomputador!")
+            break
+
+        else:
+            print("Opção inválida!")
+
+
+if __name__ == "__main__":
+    main()</script>
+<script type="text/plain" id="src">import os
+import time
+
+# pra colocar cor
+os.system("")
+
+# escolha de cores pra ficar mais bonitin
+AMARELO = "\033[93m"
+VERDE = "\033[92m"
+VERMELHO = "\033[91m"
+CIANO = "\033[96m"
+NEGRITO = "\033[1m"
+RESET = "\033[0m"
+
+#pra não ficar voltando
+def limpar_tela():
+    os.system("cls" if os.name == "nt" else "clear")
+
+#símbolo do BATMAAAAAAN
+def exibir_banner():
+    print(f"""{AMARELO}{NEGRITO}
+         _,    _   _    ,_
+    .o888P     Y8o8Y     Y888o.
+   d88888      88888      88888b
+  d888888b_  _d88888b_  _d888888b
+  8888888888888888888888888888888
+  8888888888888888888888888888888
+  YJGS8P"Y888P"Y888P"Y888P"Y8888P
+   Y888   '8'   Y8P   '8'   888Y
+    '8o          V          o8'
+      `                     `
+   === BATCOMPUTADOR: GIBIS ==={RESET}
+""")
+
+
+# CREATE de Adicionar gibi
+def adicionar_gibi(catalogo):
+    print(f"\n{CIANO}--- ADICIONAR NOVO GIBI ---{RESET}")
+    titulo = input("Título do gibi: ").strip()
+    autor = input("Roteirista/Autor: ").strip()
+    ano = input("Ano de lançamento: ").strip()
+
+    # gera id pelo último da lista
+    novo_id = catalogo[-1]["id"] + 1 if catalogo else 1
+
+    novo_gibi = {
+        "id": novo_id,
+        "titulo": titulo,
+        "autor": autor,
+        "ano": ano
+    }
+
+    catalogo.append(novo_gibi)
+    print(f"\n{VERDE}[✔] '{titulo}' adicionado ao catálogo!{RESET}")
+    time.sleep(1.5)
+
+
+# READ mostrar todos os gibis
+def listar_gibis(catalogo):
+    print(f"\n{CIANO}--- CATÁLOGO DA BATCAVERNA ---{RESET}")
+    if not catalogo:
+        print(f"{VERMELHO}Nenhum gibi cadastrado no momento.{RESET}")
+        return
+
+    print(f"{AMARELO}{'ID':<4} | {'TÍTULO':<28} | {'AUTOR':<18} | {'ANO':<6}{RESET}")
+    print("-" * 64)
+    for gibi in catalogo:
+        print(f"{gibi['id']:<4} | {gibi['titulo']:<28} | {gibi['autor']:<18} | {gibi['ano']:<6}")
+
+
+# UPDATE (pra atualizar)
+def atualizar_gibi(catalogo):
+    listar_gibis(catalogo)
+    if not catalogo:
+        time.sleep(1.5)
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi que deseja atualizar: "))
+    except ValueError:
+        print(f"{VERMELHO}[!] ID inválido. Digite apenas números.{RESET}")
+        time.sleep(1.5)
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            print(f"\n{AMARELO}Editando '{gibi['titulo']}' (aperte Enter para manter o atual):{RESET}")
+            gibi["titulo"] = input(f"Novo título [{gibi['titulo']}]: ").strip() or gibi["titulo"]
+            gibi["autor"] = input(f"Novo autor [{gibi['autor']}]: ").strip() or gibi["autor"]
+            gibi["ano"] = input(f"Novo ano [{gibi['ano']}]: ").strip() or gibi["ano"]
+
+            print(f"\n{VERDE}[✔] Gibi atualizado com sucesso!{RESET}")
+            time.sleep(1.5)
+            return
+
+    print(f"{VERMELHO}[!] Gibi com ID {id_busca} não encontrado.{RESET}")
+    time.sleep(1.5)
+
+
+# DELETE removendo gibi
+def remover_gibi(catalogo):
+    listar_gibis(catalogo)
+    if not catalogo:
+        time.sleep(1.5)
+        return
+
+    try:
+        id_busca = int(input("\nDigite o ID do gibi que deseja remover: "))
+    except ValueError:
+        print(f"{VERMELHO}[!] ID inválido. Digite apenas números.{RESET}")
+        time.sleep(1.5)
+        return
+
+    for gibi in catalogo:
+        if gibi["id"] == id_busca:
+            catalogo.remove(gibi)
+            print(f"\n{VERDE}[✔] '{gibi['titulo']}' removido do catálogo!{RESET}")
+            time.sleep(1.5)
+            return
+
+    print(f"{VERMELHO}[!] Gibi com ID {id_busca} não encontrado.{RESET}")
+    time.sleep(1.5)
+
+
+# menu
+def main():
+    # os gibis que tão no site html já
+    catalogo = [
+        {"id": 1, "titulo": "Batman: Ano Um", "autor": "Frank Miller", "ano": "1987"},
+        {"id": 2, "titulo": "A Piada Mortal", "autor": "Alan Moore", "ano": "1988"},
+        {"id": 3, "titulo": "O Cavaleiro das Trevas", "autor": "Frank Miller", "ano": "1986"},
+    ]
+
+    while True:
+        limpar_tela()
+        exibir_banner()
+        print(f"{NEGRITO}Escolha uma opção:{RESET}")
+        print(f"{AMARELO}[1]{RESET} Cadastrar novo gibi")
+        print(f"{AMARELO}[2]{RESET} Listar catálogo")
+        print(f"{AMARELO}[3]{RESET} Atualizar gibi")
+        print(f"{AMARELO}[4]{RESET} Remover gibi")
+        print(f"{AMARELO}[0]{RESET} Desligar Batcomputador")
+
+        opcao = input(f"\n{CIANO}>>> {RESET}").strip()
+
+        if opcao == "1":
+            adicionar_gibi(catalogo)
+        elif opcao == "2":
+            listar_gibis(catalogo)
+            input(f"\n{AMARELO}Pressione Enter para voltar ao menu...{RESET}")
+        elif opcao == "3":
+            atualizar_gibi(catalogo)
+        elif opcao == "4":
+            remover_gibi(catalogo)
+        elif opcao == "0":
+            print(f"\n{AMARELO}Encerrando o Batcomputador... Até logo, Cavaleiro das Trevas!{RESET}")
+            time.sleep(1.2)
+            break
+        else:
+            print(f"\n{VERMELHO}[!] Opção inválida! Tente novamente.{RESET}")
+            time.sleep(1.2)
+
+
+#pra não dar erro no módulo
+if __name__ == "__main__":
+    main()</script>
+
+<script>
+/* Monta os textos das etapas; os trechos de código vêm do main.py real embutido na página */
+var SRC=document.getElementById('src').textContent.replace(/^\s+|\s+$/g,'').split('\n');
+function fr(k){var a=-1,b=SRC.length;for(var j=0;j<SRC.length;j++){if(a<0){if(SRC[j].indexOf('def '+k+'(')===0)a=j}else if(SRC[j].indexOf('def ')===0||SRC[j].indexOf('if __name__')===0){b=j;break}}
+ while(b-1>a&&(SRC[b-1].trim()===''||SRC[b-1].trim()[0]==='#'))b--;return[a,b]}
+function sn(k,sp){var r=fr(k),out=[];sp.forEach(function(p){for(var j=r[0];j<r[1];j++){if(SRC[j].trim().indexOf(p[0])===0){var ind=SRC[j].match(/^ */)[0].length;out.push(SRC.slice(j,j+p[1]).map(function(l){return l.slice(ind)}).join('\n'));break}}});return out.join('\n\n')}
+function full(k){var r=fr(k),s=r[0];while(s>0&&SRC[s-1].trim()[0]==='#')s--;return SRC.slice(s,r[1]).join('\n')}
+var E=[
+{tag:'Etapa 01 de 04',h:'ETAPA 01 — <span class="y">CREATE</span> | ADICIONAR GIBIS',k:'create',fn:'adicionar_gibi',sp:[['novo_id =',10]],
+ c:'CREATE é a operação de criar um novo registro. É o que insere dados novos no sistema.',
+ p:'Como cadastrar um novo gibi: título, autor e ano de lançamento, com ID gerado automaticamente.',
+ f:['Lê título, autor e ano com <code>input()</code>.','Gera o ID a partir do último gibi da lista.','Organiza os dados em um <b>dicionário</b>.','Inclui o dicionário no catálogo com <code>append()</code>.']},
+{tag:'Etapa 02 de 04',h:'ETAPA 02 — <span class="y">READ</span> | LISTAR GIBIS',k:'read',fn:'listar_gibis',sp:[['if not catalogo:',3],['for gibi in catalogo:',2]],
+ c:'READ é a operação de ler e consultar registros, sem alterar os dados.',
+ p:'Como consultar o catálogo: ID, título, autor e ano de cada gibi cadastrado.',
+ f:['Verifica se o catálogo está vazio e avisa o usuário.','Usa o laço <code>for</code> para percorrer o catálogo.','Imprime ID, título, autor e ano de cada gibi, separando-os por uma linha.']},
+{tag:'Etapa 03 de 04',h:'ETAPA 03 — <span class="y">UPDATE</span> | ATUALIZAR GIBIS',k:'update',fn:'atualizar_gibi',sp:[['try:',4],['gibi["titulo"] = input',3]],
+ c:'UPDATE é a operação de modificar um registro que já existe.',
+ p:'Como alterar um gibi já cadastrado: escolha pelo ID e edição campo a campo, mantendo o valor atual ao apertar Enter.',
+ f:['Lista os gibis e pede o ID.','<code>try/except</code> trata IDs que não são números.','Localiza o gibi com o ID informado.','Atualiza título, autor e ano, mantendo o valor anterior quando nada é digitado.']},
+{tag:'Etapa 04 de 04',h:'ETAPA 04 — <span class="y">DELETE</span> | REMOVER GIBIS',k:'delete',fn:'remover_gibi',sp:[['try:',4],['for gibi in catalogo:',4]],
+ c:'DELETE é a operação de remover um registro do sistema.',
+ p:'Como remover um gibi do catálogo: escolha pelo ID e remoção com confirmação na tela.',
+ f:['Lista os gibis e pede o ID, com <code>try/except</code>.','Localiza o gibi pelo ID.','Remove o registro da lista com <code>remove()</code>.','Se o ID não existe, mostra uma mensagem de erro.']},
+{tag:'Integração',h:'INTEGRAÇÃO | <span class="y">MENU PRINCIPAL</span>',k:'menu',fn:'main',sp:[['while True:',3],['if opcao == "1":',9]],
+ c:'É a parte que conecta as funcionalidades e permite que o usuário escolha o que deseja fazer.',
+ p:'Como tudo se conecta: o menu reúne as opções do sistema e se repete até o usuário escolher sair.',
+ f:['<code>main()</code> cria o catálogo inicial com três gibis.','Em um <code>while True</code>, exibe o título e o menu de opções.','Mostra o menu e lê a opção digitada.','Chama a função CRUD escolhida; a opção 0 encerra o programa.']}];
+var ref=[].filter.call(document.querySelectorAll('.slide'),function(s){return s.dataset.t==='Encerramento'})[0];
+E.forEach(function(e){
+ var s=document.createElement('section');s.className='slide';s.dataset.t=e.tag;
+ s.innerHTML='<div class="in"><span class="tag">'+e.tag+'</span><h2>'+e.h+'</h2>'+
+ '<div class="cols"><div class="grid3"><div class="glass card"><h3>Conceito</h3><p>'+e.c+'</p></div>'+
+ '<div class="glass card"><h3>O que será apresentado</h3><p>'+e.p+'</p></div>'+
+ '<div class="glass card"><h3>Funcionamento no projeto</h3><ol>'+e.f.map(function(x){return'<li><span>'+x+'</span></li>'}).join('')+'</ol></div></div>'+
+ '<div class="glass snip"><div class="hd"><span>Código para testar · '+e.fn+'()</span><button class="cp" onclick="copiar(this)">Copiar</button></div><pre></pre><div class="ft">Código completo para colar em um arquivo .py e executar.</div></div></div>'+
+ '<button class="btn" data-fn="'+e.fn+'" onclick="openM(this.dataset.fn)">Acesso completo ao código</button></div>';
+ s.querySelector('pre').textContent=document.getElementById('c-'+e.k).textContent.replace(/^\n+|\n+$/g,'');
+ ref.parentNode.insertBefore(s,ref);
+});
+var CV=document.getElementById('cv');
+SRC.forEach(function(l,j){var d=document.createElement('div');d.className='ln'+(l.trim()[0]==='#'?' cm':'')+(l.indexOf('def ')===0?' df':'');var n=document.createElement('i');n.textContent=j+1;var t=document.createElement('span');t.textContent=l||' ';d.appendChild(n);d.appendChild(t);CV.appendChild(d)});
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,D=document.getElementById('dots');
+S.forEach(function(s,k){var b=document.createElement('button');b.setAttribute('aria-label','Ir para '+s.dataset.t);b.onclick=function(){go(k)};D.appendChild(b)});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));
+S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+[].forEach.call(D.children,function(b,k){b.classList.toggle('on',k===i)});
+document.getElementById('pb').style.width=((i+1)/S.length*100)+'%';
+document.getElementById('cnt').textContent=(i+1)+'/'+S.length;
+document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===S.length-1;
+S[i].scrollTop=0}
+function copiar(b){var pre=b.closest('.snip').querySelector('pre'),t=pre.textContent;
+function ok(){b.textContent='Copiado!';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1800)}
+function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);
+ if(r)ok();else{var g=document.createRange();g.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(g);b.textContent='Selecionado: Ctrl+C'}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+function openM(k){var r=fr(k);[].forEach.call(CV.children,function(d,j){d.classList.toggle('hl',j>=r[0]&&j<r[1])});
+document.getElementById('m').classList.add('on');CV.scrollTop=Math.max(0,CV.children[r[0]].offsetTop-12);document.getElementById('mc').focus()}
+function closeM(){document.getElementById('m').classList.remove('on')}
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){closeM();return}
+if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}});
+var tx=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(d<0?i+1:i-1)},{passive:true});
+go(0);
+</script>
+</body>
+</html>
