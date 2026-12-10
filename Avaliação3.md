@@ -305,12 +305,10 @@ Além do código-fonte, desenvolvemos uma apresentação interativa em HTML para
 
 A apresentação está organizada por etapas, mostrando a proposta do projeto, as operações CRUD, a explicação de cada funcionalidade e o código utilizado.
 
-**Acesse nossa apresentação:** [[[BATCOMPUTADOR: GIBIS — Apresentação](./apresentacao.html](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/4f0fe4c836796c4cd2bc501392424e6b2557d95d/BATCOMPUTADOR_%20GIBIS%20%E2%80%94%20Roteiro%20de%20apresenta%C3%A7%C3%A3o.html))]](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/4f0fe4c836796c4cd2bc501392424e6b2557d95d/BATCOMPUTADOR_%20GIBIS%20%E2%80%94%20Roteiro%20de%20apresenta%C3%A7%C3%A3o.html)
-
 ---
 
-**Arquivo principal:** `main.py`
+**Arquivo principal:** [main.py](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/f8c3cbb7abc8a56dd84719c87068f5ffa081c96f/Avalia%C3%A7%C3%A3opython.py)
 
-**Arquivo da apresentação:** `apresentacao.html`
+**Arquivo da apresentação:** [apresentacao.html](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/f8c3cbb7abc8a56dd84719c87068f5ffa081c96f/BATCOMPUTADOR_%20GIBIS%20%E2%80%94%20Roteiro%20de%20apresenta%C3%A7%C3%A3o.html)
 
 O código completo do sistema está apresentado neste README e também organizado no arquivo principal do projeto.
