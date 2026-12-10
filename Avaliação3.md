@@ -2,37 +2,52 @@
 
 ## 1. Sobre o projeto
 
-O Batcomputador: Gibis é um sistema desenvolvido em Python com o objetivo de gerenciar uma coleção de histórias em quadrinhos (gibis).
+O Batcomputador: Gibis é um sistema de gerenciamento de um catálogo de histórias em quadrinhos do Batman, desenvolvido em Python como projeto acadêmico.
 
-O sistema permite cadastrar, visualizar, atualizar e remover gibis de um catálogo, facilitando a organização das informações.
+O objetivo é permitir que o usuário cadastre, consulte, atualize e remova gibis de maneira simples e organizada, utilizando as operações CRUD.
 
-O projeto foi desenvolvido para colocar em prática os conteúdos estudados na disciplina de Lógica, Algoritmos e Programação.
+## 2 Objetivos
 
-## 2. Tecnologias e conteúdos utilizados
+* Desenvolver um sistema funcional de gerenciamento de gibis.
+* Aplicar os conceitos de lógica de programação e Python.
+* Trabalhar com listas, dicionários, funções e estruturas condicionais.
+* Implementar o armazenamento de dados em arquivos JSON.
+* Praticar o trabalho em equipe e a organização de um projeto de programação.
 
-Durante o desenvolvimento, utilizamos:
 
-- **Python:** linguagem de programação utilizada no desenvolvimento do sistema.
-- **Listas:** utilizadas para armazenar os gibis cadastrados.
-- **Dicionários:** utilizados para organizar as informações de cada gibi.
-- **Funções:** utilizadas para separar e organizar as operações do sistema.
-- **Estruturas condicionais:** utilizadas para verificar as escolhas do usuário.
-- **Estruturas de repetição:** utilizadas para manter o menu em funcionamento.
-- **Bibliotecas `os` e `time`:** utilizadas para executar ações no terminal e controlar pausas.
-- **Códigos ANSI:** utilizados para personalizar as cores e a aparência do terminal.
+## 3. O sistema utiliza as quatro operações do CRUD:
 
-## 3. Funcionalidades do sistema — CRUD
+Operação	Função	Descrição
+Create	adicionar_gibi()	Cadastra novos gibis no catálogo.
+Read	listar_gibis()	Exibe os gibis cadastrados.
+Update	atualizar_gibi()	Permite atualizar informações dos gibis.
+Delete	remover_gibi()	Remove gibis do catálogo.
 
-O sistema possui quatro operações principais:
+## 4. Armazenamento de dados
 
-- **CREATE:** permite cadastrar novos gibis no catálogo.
-- **READ:** permite visualizar os gibis cadastrados.
-- **UPDATE:** permite atualizar as informações de um gibi.
-- **DELETE:** permite remover gibis do catálogo.
+Inicialmente, os dados são organizados utilizando listas e dicionários em Python.
 
-## 4. Código-fonte completo
+Para melhorar o funcionamento do sistema, implementamos o armazenamento externo em um arquivo JSON (catalogo.json).
 
-A seguir, apresentamos o código completo do arquivo `main.py`, responsável pelo funcionamento do Batcomputador: Gibis. Os comentários explicam as principais partes da implementação.
+Com essa implementação:
+
+* Os gibis cadastrados ficam salvos no arquivo.
+* As alterações realizadas são armazenadas automaticamente.
+* Os dados permanecem disponíveis mesmo após fechar o programa.
+* O catálogo é carregado automaticamente quando o sistema é iniciado.
+
+Também corrigimos a geração dos IDs para evitar repetições entre os gibis que estão cadastrados.
+
+## 5. 🛠️ Tecnologias utilizadas
+
+* Python: linguagem utilizada no desenvolvimento da lógica e das funcionalidades do sistema.
+* JSON: formato utilizado para armazenar os dados externamente.
+* HTML: utilizado na produção da interface do projeto.
+* Visual Studio Code: ambiente utilizado para escrever e executar o código.
+* GitHub: plataforma utilizada para armazenar e compartilhar o projeto.
+* 
+
+## 6 Projeto completo abaixo:
 
 ```python      
 import os
@@ -232,11 +247,11 @@ if __name__ == "__main__":
 
 ```
 
-## 5. Dificuldades encontradas
+## 7. Dificuldades encontradas
 
 Durante o desenvolvimento do projeto, encontramos algumas dificuldades, principalmente na utilização de listas e dicionários, na geração automática dos IDs e na organização das funções responsáveis pelas operações CRUD. Também precisamos compreender como as funções acessam e modificam o catálogo e como as estruturas condicionais e de repetição controlam o funcionamento do menu.
 
-## 6. Utilização da Inteligência Artificial
+## 8. Utilização da Inteligência Artificial
 
 Durante o desenvolvimento do projeto, utilizamos ferramentas de inteligência artificial como apoio em algumas etapas:
 
@@ -245,15 +260,28 @@ Durante o desenvolvimento do projeto, utilizamos ferramentas de inteligência ar
 
 As ferramentas foram utilizadas como suporte ao desenvolvimento, enquanto a equipe participou da construção, análise e compreensão do projeto.
 
-## 7. Melhorias futuras
+## 9. Integrantes e divisão das atividades
 
-Como possibilidades de melhorias futuras, pretendemos implementar o armazenamento permanente dos dados em arquivos, desenvolver uma interface gráfica para facilitar a interação com o usuário, adicionar funcionalidades de pesquisa e organização dos gibis e aprimorar a validação das informações cadastradas.
+O desenvolvimento foi dividido entre os integrantes, de acordo com as operações do CRUD:
 
-## 8. Considerações finais
+Integrante	Responsabilidade
+Ingrid	Create – Cadastro de gibis
+Marina	Read – Consulta e listagem dos gibis
+Kaillany	Update – Atualização dos dados
+Alessandra	Delete – Remoção de gibis
 
-O desenvolvimento do Batcomputador: Gibis possibilitou colocar em prática os conhecimentos adquiridos na disciplina de Lógica, Algoritmos e Programação. Por meio do projeto, trabalhamos com listas, dicionários, funções, estruturas condicionais, estruturas de repetição e operações CRUD, contribuindo para o desenvolvimento do nosso raciocínio lógico e da organização do código.
+Também corrigimos a geração dos IDs para evitar repetições entre os gibis que estão cadastrados.
 
-## 9. Apresentação do projeto
+## 10 Tecnologias utilizadas
+
+* Python: linguagem utilizada no desenvolvimento da lógica e das funcionalidades do sistema.
+* JSON: formato utilizado para armazenar os dados externamente.
+* HTML: utilizado na produção da interface do projeto.
+* Visual Studio Code: ambiente utilizado para escrever e executar o código.
+* GitHub: plataforma utilizada para armazenar e compartilhar o projeto.
+* 
+
+## 11. Apresentação do projeto
 
 Além do código-fonte, desenvolvemos uma apresentação interativa em HTML para demonstrar o funcionamento do Batcomputador: Gibis.
 
