@@ -258,6 +258,8 @@ A apresentação está organizada por etapas, mostrando a proposta do projeto, a
 
 **Arquivo principal:** [main.py](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/f8c3cbb7abc8a56dd84719c87068f5ffa081c96f/Avalia%C3%A7%C3%A3opython.py)
 
-**Arquivo da apresentação:** [apresentacao.html](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/f8c3cbb7abc8a56dd84719c87068f5ffa081c96f/BATCOMPUTADOR_%20GIBIS%20%E2%80%94%20Roteiro%20de%20apresenta%C3%A7%C3%A3o.html)
+**Site de Apoio a compreensão visual do Projeto: https://auralynstudies.neocities.org/**
+
+**Site do Roteiro de apresentação: https://auralynstudies.neocities.org/apresentacao**
 
 O código completo do sistema está apresentado neste README e também organizado no arquivo principal do projeto.
