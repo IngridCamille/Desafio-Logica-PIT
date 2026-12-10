@@ -256,7 +256,7 @@ A apresentação está organizada por etapas, mostrando a proposta do projeto, a
 
 ---
 
-**Arquivo principal:** [main.py](https://github.com/IngridCamille/Desafio-Logica-PIT/blob/f8c3cbb7abc8a56dd84719c87068f5ffa081c96f/Avalia%C3%A7%C3%A3opython.py)
+**Arquivo principal:**https://github.com/IngridCamille/Desafio-Logica-PIT/blob/1371e2c7884ae983324387a6322c4eb6e53cc49a/Avalia%C3%A7%C3%A3opython.py**
 
 **Site de Apoio a compreensão visual do Projeto: https://auralynstudies.neocities.org/**
 
