@@ -38,7 +38,7 @@ Com essa implementação:
 
 Também corrigimos a geração dos IDs para evitar repetições entre os gibis que estão cadastrados.
 
-## 5. 🛠️ Tecnologias utilizadas
+## 5. Tecnologias utilizadas
 
 * Python: linguagem utilizada no desenvolvimento da lógica e das funcionalidades do sistema.
 * JSON: formato utilizado para armazenar os dados externamente.
@@ -47,7 +47,7 @@ Também corrigimos a geração dos IDs para evitar repetições entre os gibis q
 * GitHub: plataforma utilizada para armazenar e compartilhar o projeto.
   
 
-## 6 Projeto completo abaixo:
+## 6. Projeto completo abaixo:
 
 ```python      
 import os
